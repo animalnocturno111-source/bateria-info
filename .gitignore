@@ -1,7 +1,10 @@
 .playwright-mcp/
 node_modules/
-www/
-android/
-assets/
+# Carpetas que se generan al compilar (solo las de la raíz: native/android/ sí se sube)
+/www/
+/android/
+/assets/
 *.jks
 *.keystore
+*.apk
+*.idsig

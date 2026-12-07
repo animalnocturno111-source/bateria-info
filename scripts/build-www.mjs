@@ -11,6 +11,11 @@ for (const f of fs.readdirSync("fonts")) fs.copyFileSync(`fonts/${f}`, `www/font
 let html = fs.readFileSync("index.html", "utf8");
 if (html.split("<script>").length !== 2) throw new Error("index.html debe tener un solo <script> en línea");
 html = html.replace("<script>", '<script src="native-ble.js"></script>\n<script>');
+// Número de versión visible en Ajustes (el mismo que la APK: 1.<version.txt>).
+if (fs.existsSync("version.txt")) {
+  const v = fs.readFileSync("version.txt", "utf8").replace(/\D/g, "");
+  html = html.replace('"__APP_VERSION__"', JSON.stringify("1." + v));
+}
 fs.writeFileSync("www/index.html", html);
 
 await build({

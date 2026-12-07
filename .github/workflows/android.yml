@@ -1,8 +1,8 @@
 name: APK Android
 
+# Ahora se compila en el PC (scripts/build-local.ps1). Esto queda solo para lanzarlo a mano.
+# La versión sale de version.txt, igual que en local, para no repetir números.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -38,7 +38,9 @@ jobs:
         run: npx cap add android
 
       - name: Permisos Bluetooth y versión
-        run: python3 scripts/patch-android.py ${{ github.run_number }}
+        run: |
+          echo "VERSION=$(tr -dc '0-9' < version.txt)" >> "$GITHUB_ENV"
+          python3 scripts/patch-android.py "$(tr -dc '0-9' < version.txt)"
 
       - name: Icono y pantalla de inicio
         run: |
@@ -74,6 +76,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "v1.${{ github.run_number }}" bateria-info.apk \
-            --title "Batería Info 1.${{ github.run_number }}" \
+          gh release create "v1.$VERSION" bateria-info.apk \
+            --title "Batería Info 1.$VERSION" \
             --notes "APK para Android. Descárgala en el móvil e instálala." --latest
